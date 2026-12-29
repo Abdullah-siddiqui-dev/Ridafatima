@@ -1,0 +1,59 @@
+/*
+ * Preserved Dark Maroon & Crimson Theme for Rida Fatima | Official Author
+ * Applied automatically whenever <html data-theme="maroon"> is active.
+ * To make Dark Maroon the default standalone theme again, copy these variable
+ * values into :root inside src/index.css.
+ */
+
+:root[data-theme="maroon"] {
+  --bg-deep: #0d0205;
+  --bg-canvas: #120407;
+  --bg-section-alt: #170509;
+  --bg-section-feature: #24070e;
+  --bg-card: #190509;
+  --bg-card-elevated: #21070d;
+  --bg-card-active: #23080f;
+  --bg-input: #120407;
+  --bg-marquee: #25080f;
+  --bg-plaque-from: #2b0810;
+  --bg-plaque-via: #1d060b;
+  --bg-plaque-to: #140407;
+
+  --text-primary: #faf4f5;
+  --text-secondary: #d7c4c9;
+  --text-muted: #bca6ab;
+  --text-faint: #9a8288;
+
+  --accent: #e8b8c0;
+  --accent-soft: #f4d5da;
+  --accent-dot: #9e1c35;
+
+  --cta-bg: #9e1c35;
+  --cta-hover: #b82441;
+  --cta-text: #ffffff;
+  --cta-shadow: rgba(168, 29, 55, 0.65);
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-accent: rgba(232, 184, 192, 0.45);
+  --border-accent-soft: rgba(232, 184, 192, 0.2);
+
+  --glow-a: rgba(140, 23, 45, 0.42);
+  --glow-b: rgba(93, 12, 27, 0.32);
+  --glow-intro: rgba(140, 23, 45, 0.38);
+
+  --progress-start: #a81d37;
+  --progress-mid: #e8b8c0;
+  --progress-end: #a81d37;
+
+  --ink-stop-1: #a81d37;
+  --ink-stop-2: #e8b8c0;
+  --ink-stop-3: #f7f0f1;
+  --ink-stop-4: #a81d37;
+
+  --selection-bg: #9e1c35;
+  --selection-text: #ffffff;
+  --error-text: #f4a8b6;
+  --toast-bg: #9e1c35;
+  --toast-text: #ffffff;
+}

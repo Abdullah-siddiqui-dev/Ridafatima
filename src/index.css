@@ -1,0 +1,325 @@
+@import "tailwindcss";
+@import "./themes/maroon-theme.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Default Theme: Midnight Navy, Moonlight White & Warm Lantern Gold
+ * Matched directly to the Humsafar-e-La Taqdeer book cover palette.
+ */
+:root {
+  --bg-deep: #040914;
+  --bg-canvas: #060d1a;
+  --bg-section-alt: #091326;
+  --bg-section-feature: #0c1931;
+  --bg-card: #0b162b;
+  --bg-card-elevated: #0f1e3a;
+  --bg-card-active: #122343;
+  --bg-input: #060d1a;
+  --bg-marquee: #0c1830;
+  --bg-plaque-from: #132544;
+  --bg-plaque-via: #0b172d;
+  --bg-plaque-to: #060d1a;
+
+  --text-primary: #f3f6fa;
+  --text-secondary: #cdd7e5;
+  --text-muted: #9eb0c7;
+  --text-faint: #7d90a8;
+
+  --accent: #d8b46e;
+  --accent-soft: #edd6a6;
+  --accent-dot: #d8b46e;
+
+  --cta-bg: #d4af6a;
+  --cta-hover: #e2c284;
+  --cta-text: #060d1a;
+  --cta-shadow: rgba(212, 175, 106, 0.32);
+
+  --border-subtle: rgba(230, 238, 250, 0.11);
+  --border-strong: rgba(230, 238, 250, 0.22);
+  --border-accent: rgba(216, 180, 110, 0.55);
+  --border-accent-soft: rgba(216, 180, 110, 0.24);
+
+  --glow-a: rgba(34, 67, 128, 0.48);
+  --glow-b: rgba(212, 175, 106, 0.16);
+  --glow-intro: rgba(45, 86, 158, 0.42);
+
+  --progress-start: #9a793d;
+  --progress-mid: #edd6a6;
+  --progress-end: #9a793d;
+
+  --ink-stop-1: #8c6d34;
+  --ink-stop-2: #d8b46e;
+  --ink-stop-3: #f3f6fa;
+  --ink-stop-4: #8c6d34;
+
+  --selection-bg: #d4af6a;
+  --selection-text: #060d1a;
+  --error-text: #f3b5a7;
+  --toast-bg: #d4af6a;
+  --toast-text: #060d1a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Drop Cap */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.75rem;
+  font-weight: 600;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: var(--accent);
+}
+
+/* Smooth Compositor-Only Animations */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bookFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subtleZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Signature Handwriting Reveal Animation */
+@keyframes writeTextMask {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes writeUnderline {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes subtleGlowPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-book-float {
+  animation: bookFloat 6.5s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-zoom-in {
+  animation: subtleZoomIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-write-mask {
+  animation: writeTextMask 1.7s cubic-bezier(0.37, 0, 0.2, 1) 0.18s forwards;
+  clip-path: inset(0 100% 0 0);
+}
+
+.animate-write-flourish {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: writeUnderline 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+}
+
+.animate-glow-pulse {
+  animation: subtleGlowPulse 7s ease-in-out infinite;
+}
+
+/* Scroll Reveal Helper */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3D Hardcover Book Stage */
+.book-stage {
+  perspective: 1400px;
+}
+
+.book-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 100%;
+  background: linear-gradient(90deg, #1b2435 0%, #0a101d 45%, #24314a 100%);
+  transform: rotateY(-90deg) translateZ(12px);
+  transform-origin: left center;
+}
+
+.book-pages {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 22px;
+  height: calc(100% - 8px);
+  background: repeating-linear-gradient(
+    90deg,
+    #f2ebe3 0px,
+    #f2ebe3 2px,
+    #cfc3b7 2px,
+    #cfc3b7 3px
+  );
+  transform: rotateY(90deg) translateZ(11px);
+  transform-origin: right center;
+}
+
+/* Subtle Nav Underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-book-float,
+  .animate-fade-up,
+  .animate-zoom-in,
+  .animate-write-mask,
+  .animate-write-flourish,
+  .animate-glow-pulse {
+    animation: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .book-3d {
+    transform: none !important;
+    transition: none !important;
+  }
+}
